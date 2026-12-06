@@ -1,0 +1,5 @@
+engine/__pycache__/
+engine/**/*.pyc
+test/
+.github/
+CONTRIBUTING.md

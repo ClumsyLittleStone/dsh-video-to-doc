@@ -1,0 +1,15 @@
+# dsh-video-to-doc: Host half serves /dsh-video-to-doc and runs the bundled engine;
+# the browser half is declared by package.json's dsh.client section.
+- insert:
+    - id: video-to-doc
+      name: 'dsh-video-to-doc'
+      config:
+        # Empty: use ~/.dsh-video-to-doc.
+        dataDir: ''
+        # Empty: auto-detect py -3 / python / python3 (3.11+).
+        pythonPath: ''
+        # Model download endpoint. Use https://huggingface.co outside China.
+        hfEndpoint: 'https://hf-mirror.com'
+        # Optional pip index mirror. Defaults to the Tsinghua mirror for
+        # users in China; set an empty value to use the official PyPI.
+        pipIndex: 'https://pypi.tuna.tsinghua.edu.cn/simple'

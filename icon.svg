@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Video transcript">
+  <defs>
+    <linearGradient id="vtd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f7cf6"/>
+      <stop offset="1" stop-color="#174ea6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#vtd-bg)"/>
+  <rect x="9" y="15" width="46" height="34" rx="6" fill="#ffffff" opacity="0.96"/>
+  <rect x="15" y="21" width="34" height="22" rx="3" fill="#174ea6"/>
+  <path d="M20 27h9M20 33h14M20 39h7M35 33h10" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="47" cy="27" r="3.4" fill="#7fb2ff"/>
+</svg>

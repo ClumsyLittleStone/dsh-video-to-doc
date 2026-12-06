@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Video transcript extraction",
+    "description": "Douyin, Rednote, Bilibili, Toutiao and local recordings to timestamped Markdown. Bundled engine, first-run setup, local extraction with no token cost.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

@@ -1,0 +1,3 @@
+# Adds the SenseVoice runtime on top of the base requirements.
+-r requirements.txt
+sherpa-onnx==2.0.1

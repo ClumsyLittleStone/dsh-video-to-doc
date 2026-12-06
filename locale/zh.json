@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "视频逐字稿提取",
+    "description": "抖音、小红书、B站、今日头条和本地录屏 → 带时间戳的 Markdown 逐字稿。自带引擎，首次准备后本机运行，提取不消耗 token。",
+    "detail": "docs/DETAIL.md"
+  }
+}

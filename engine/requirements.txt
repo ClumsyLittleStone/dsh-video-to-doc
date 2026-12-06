@@ -1,0 +1,8 @@
+# Base Python runtime for the bundled video2doc engine.
+# Exact versions keep pip's resolver fast and the setup reproducible on Windows.
+faster-whisper==1.2.1
+ctranslate2==4.8.5
+yt-dlp==2026.10.26
+playwright==1.64.1
+numpy==2.5.4
+imageio-ffmpeg==0.8.1
