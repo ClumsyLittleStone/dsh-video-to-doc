@@ -8,7 +8,9 @@ Compliance and title behavior update.
 - Removed automatic browser-cookie decryption; only explicitly exported cookie files are read.
 - Added a supported-platform allowlist (Bilibili, Douyin, Rednote, Toutiao, local files).
 - Douyin cookies are filtered to Douyin domains before being loaded into the browser context.
-- Added `DISCLAIMER.md`, `PRIVACY.md` and `THIRD_PARTY_NOTICES.md`; documented SenseVoice's FunASR model license and FFmpeg's LGPL/GPL terms.
+- Added `DISCLAIMER.md`, `PRIVACY.md`, `TERMS.md`, `TAKEDOWN.md` and `THIRD_PARTY_NOTICES.md`; documented SenseVoice's FunASR model license and FFmpeg's LGPL/GPL terms.
+- Added a first-run lawful-use acknowledgement; login-state platforms are marked experimental and are limited to content the user may access.
+- Downloaded audio/video is deleted after a successful transcript; only the Markdown output remains.
 - Privacy test now uses generic patterns instead of local machine names; package version bumped to 0.1.1.
 
 ## 0.1.0

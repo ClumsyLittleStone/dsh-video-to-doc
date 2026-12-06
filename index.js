@@ -14,9 +14,9 @@
  *   - file reads are restricted to the output directory
  */
 import { spawn, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { basename, join, resolve, sep } from 'node:path'
+import { basename, dirname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const name = 'dsh-video-to-doc'
@@ -661,8 +661,24 @@ function startSetup(data, config, body) {
   return snapshot()
 }
 
-async function runPipeline(data, config, fields) {
+function cleanupDownloadedMedia(data, platform, media) {
+  if (platform === 'local') return
   try {
+    if (platform === 'toutiao') {
+      rmSync(join(data, 'work', 'dl'), { recursive: true, force: true })
+      return
+    }
+    if (!media || !isFile(media)) return
+    const work = resolve(join(data, 'work'))
+    const file = resolve(media)
+    if (!file.startsWith(work + sep)) return
+    const dir = dirname(file)
+    if (dir.startsWith(work + sep)) rmSync(dir, { recursive: true, force: true })
+    else rmSync(file, { force: true })
+  } catch { /* best-effort cleanup */ }
+}
+
+async function runPipeline(data, config, fields) {  try {
     ensureDirs(data)
     const venvPython = venvPythonOf(data)
     let media = fields.source
@@ -738,6 +754,7 @@ async function runPipeline(data, config, fields) {
       job.outputName = basename(job.output)
       job.meta = readMeta(job.output)
       if (job.meta && job.meta.sentences === 0) job.warning = 'no-speech'
+      cleanupDownloadedMedia(data, platform, media)
     }
     job.state = 'done'
     job.stage = '完成'

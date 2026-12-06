@@ -30,6 +30,10 @@
 
 Douyin and Rednote cookies are read only from files you export yourself. The public version does **not** read or decrypt the browser cookie database. Douyin cookies are filtered to `douyin.com`, `iesdouyin.com` and `amemv.com` before being loaded. Cookies are sent only to the corresponding platform and are stored as plaintext files; protect or delete the data directory when not in use.
 
+## Rights-holder and takedown requests
+
+If you are a rights holder and believe this project or one of its features infringes your rights, open an issue in the GitHub repository with `takedown` in the title. The maintainer will review and remove the relevant feature or content. See `TAKEDOWN.md` for the process.
+
 ## Reporting a vulnerability
 
 Open a private GitHub Security Advisory in the repository, or contact the maintainer listed in `package.json`. Please do not publish a working exploit before a fix is available.

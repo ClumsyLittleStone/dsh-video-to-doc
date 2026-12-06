@@ -47,6 +47,10 @@ window.__ModuleLoader__.load({
         'run.sourcePlaceholder': '粘贴 B站 / 抖音 / 小红书 / 头条链接，或 C:\\...\\录屏.mp4',
         'run.unsupported': '公开版只支持 B站、抖音、小红书、今日头条和本地文件；其他链接请先下载为本地文件。',
         'run.cardTitle': '提取任务',
+        'legal.title': '合法使用确认',
+        'legal.body': '我只处理本人拥有、已获授权，或依法可以合理使用的内容；遵守平台用户协议和著作权规定；不批量搬运、不二次分发、不用于违法用途。',
+        'legal.note': '这个确认只保存在本机浏览器存储里，不上传。',
+        'legal.accept': '我已知悉并同意',
         'run.title': '标题（可选）',
         'run.titlePlaceholder': '比如：抖音-小石头实验室',
         'run.engine': '转写引擎',
@@ -76,6 +80,7 @@ window.__ModuleLoader__.load({
         'run.platform.local': '本地文件',
         'run.needDouyin': '抖音需要 cookies/douyin.json（扩展导出一次即可）。',
         'run.needXhs': '小红书需要 cookies/xhs.txt（JSON 用 json2netscape.py 转换）。',
+        'run.loginWarning': '抖音/小红书需要登录态，属于实验性功能；仅用于你有权访问的内容，平台可能限制或变更。',
         'job.running': '正在提取',
         'job.elapsed': '已用时 {t}',
         'job.cancel': '取消任务',
@@ -208,6 +213,10 @@ window.__ModuleLoader__.load({
         'run.sourcePlaceholder': 'Paste a Bilibili / Douyin / Rednote / Toutiao link, or C:\\...\\recording.mp4',
         'run.unsupported': 'The public version supports Bilibili, Douyin, Rednote, Toutiao and local files only. Download other links locally first.',
         'run.cardTitle': 'Extraction',
+        'legal.title': 'Lawful use',
+        'legal.body': 'I will process only content I own, have permission to use, or may lawfully use; I will comply with platform terms and copyright law; I will not bulk-copy, redistribute, or use it for unlawful purposes.',
+        'legal.note': 'This acknowledgement is stored only in this browser on this machine; it is never uploaded.',
+        'legal.accept': 'I understand and agree',
         'run.title': 'Title (optional)',
         'run.titlePlaceholder': 'e.g. Douyin - Little Stone Lab',
         'run.engine': 'Engine',
@@ -237,6 +246,7 @@ window.__ModuleLoader__.load({
         'run.platform.local': 'Local file',
         'run.needDouyin': 'Douyin needs cookies/douyin.json (export once with the extension).',
         'run.needXhs': 'Rednote needs cookies/xhs.txt (convert the JSON with json2netscape.py).',
+        'run.loginWarning': 'Douyin and Rednote need a signed-in session; this is experimental. Use it only for content you may access; the platform may change or restrict it.',
         'job.running': 'Extracting',
         'job.elapsed': '{t} elapsed',
         'job.cancel': 'Cancel',
@@ -661,6 +671,9 @@ window.__ModuleLoader__.load({
         const [showChecks, setShowChecks] = React.useState(false)
         const [tab, setTab] = React.useState('run')
         const [source, setSource] = React.useState('')
+        const [legalAccepted, setLegalAccepted] = React.useState(() => {
+          try { return localStorage.getItem('vtd-legal-accepted') === '1' } catch { return false }
+        })
         const [engine, setEngine] = React.useState('auto')
         const [lang, setLang] = React.useState('')
         const [page, setPage] = React.useState(1)
@@ -995,6 +1008,20 @@ window.__ModuleLoader__.load({
         }
 
         const runCard = () => {
+          if (!legalAccepted) {
+            return h('div', { className: 'vtd-card' },
+              h('div', { className: 'vtd-card-head' }, h('span', { className: 'vtd-card-title' }, t('legal.title'))),
+              h('div', { className: 'vtd-hint', style: { lineHeight: 1.7 } }, t('legal.body')),
+              h('div', { className: 'vtd-hint', style: { marginTop: 8 } }, t('legal.note')),
+              h('div', { className: 'vtd-actions', style: { marginTop: 12 } },
+                h('button', {
+                  type: 'button', className: 'vtd-btn primary',
+                  onClick: () => {
+                    try { localStorage.setItem('vtd-legal-accepted', '1') } catch { /* ignore */ }
+                    setLegalAccepted(true)
+                  },
+                }, t('legal.accept'))))
+          }
           const needDouyin = platform === 'douyin' && status && status.checks && !(status.checks.find((c) => c.id === 'douyinCookie') || {}).ok
           const needXhs = platform === 'xiaohongshu' && status && status.checks && !(status.checks.find((c) => c.id === 'xhsCookie') || {}).ok
           const platformKey = `run.platform.${platform}`
@@ -1012,6 +1039,8 @@ window.__ModuleLoader__.load({
               })),
             needDouyin ? h('div', { className: 'vtd-note vtd-err' }, '· ', t('run.needDouyin')) : null,
             needXhs ? h('div', { className: 'vtd-note vtd-err' }, '· ', t('run.needXhs')) : null,
+            platform === 'douyin' || platform === 'xiaohongshu'
+              ? h('div', { className: 'vtd-note' }, '· ', t('run.loginWarning')) : null,
             h('div', { className: 'vtd-row' },
               h('label', { className: 'vtd-field' },
                 h('span', { className: 'vtd-label' }, t('run.engine')),

@@ -1,5 +1,7 @@
 # dsh-video-to-doc
 
+> **Use only content you own, have permission to use, or may lawfully use.** Follow each platform's terms and copyright law. This plugin does not provide DRM circumvention, watermark removal, bulk copying or automated crawling; it processes one item at a time. It is free and non-commercial; do not turn it into a paid download or data-collection service.
+
 A DeepSeek Harness plugin that adds a **Video transcript extraction** entry to the left sidebar. Turn Douyin, Rednote, Bilibili and Toutiao links, or local recordings, into timestamped Markdown transcripts.
 
 - Bundled engine: one first-run setup, then everything runs locally.
@@ -52,6 +54,8 @@ The plugin creates a private venv at `~\.dsh-video-to-doc\venv`; it does not tou
 | Douyin | Cookie + Edge | `cookies\douyin.json` |
 | Local recording | Pick a file | None |
 | WeChat Channels | Not supported | Record the screen and use a local file |
+
+> Douyin and Rednote need a signed-in session and are experimental. Use them only for content you may access; the platform may change or restrict this. If a platform or rights holder raises a valid complaint, the corresponding adapter will be removed.
 
 Cookie setup is one-time: install the J2TEAM Cookies extension in Edge, open the video page, export JSON, and place it in the data directory's `cookies\` folder. For Rednote, convert the JSON to Netscape format with `engine\json2netscape.py`. Cookies usually last a few weeks.
 
@@ -114,7 +118,9 @@ The engine lives in `engine\`; `requirements.txt` is installed into the data dir
 ## Legal and privacy
 
 - [Disclaimer](DISCLAIMER.md): use only content you have the rights to; comply with platform terms and copyright; no DRM circumvention; no affiliation or endorsement.
-- [Privacy](PRIVACY.md): no telemetry; local data; cookies are plaintext credentials; how to delete data.
+- [Privacy](PRIVACY.md): no telemetry; local data; cookies are plaintext credentials; downloaded media is removed after a successful transcript.
+- [Terms](TERMS.md): free and non-commercial; no bulk copying, watermark removal or access-control bypass; user responsibility and limitation of liability.
+- [Takedown](TAKEDOWN.md): how rights holders can request removal within 48 hours.
 - [Third-party notices](THIRD_PARTY_NOTICES.md): dependency, FFmpeg, Whisper and SenseVoice licenses.
 
 ## License
