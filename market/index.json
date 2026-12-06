@@ -34,8 +34,8 @@
         "zh": "视频逐字稿提取"
       },
       "description": {
-        "en": "Turn Douyin, Rednote, Bilibili or Toutiao links, or a local recording, into a timestamped Markdown transcript. Bundled engine, first-run setup, no token cost for extraction.",
-        "zh": "把抖音、小红书、B站、今日头条链接或本地录屏，转成带时间戳的 Markdown 逐字稿。自带引擎，首次准备后本机运行，提取不消耗 token。"
+        "en": "Turn Douyin, Rednote, Bilibili or Toutiao links, or a local recording, into a timestamped Markdown transcript. Bundled engine, first-run setup, no token cost for extraction. Use only content you have the right to process.",
+        "zh": "把抖音、小红书、B站、今日头条链接或本地录屏，转成带时间戳的 Markdown 逐字稿。自带引擎，首次准备后本机运行，提取不消耗 token；仅处理你有权使用的内容。"
       },
       "icon": "../icon.svg",
       "author": "ClumsyLittleStone",
