@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "title": {
+    "en": "ClumsyLittleStone DSH plugins",
+    "zh": "ClumsyLittleStone DSH 插件"
+  },
+  "description": {
+    "en": "Plugins maintained by ClumsyLittleStone for DeepSeek Harness.",
+    "zh": "ClumsyLittleStone 维护的 DeepSeek Harness 插件。"
+  },
+  "metadata": {
+    "categories": {
+      "video": {
+        "title": {
+          "en": "Video and transcripts",
+          "zh": "视频与逐字稿"
+        }
+      }
+    },
+    "labels": {
+      "local-first": {
+        "title": {
+          "en": "Local-first",
+          "zh": "本地运行"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-video-to-doc",
+      "title": {
+        "en": "Video transcript extraction",
+        "zh": "视频逐字稿提取"
+      },
+      "description": {
+        "en": "Turn Douyin, Rednote, Bilibili or Toutiao links, or a local recording, into a timestamped Markdown transcript. Bundled engine, first-run setup, no token cost for extraction.",
+        "zh": "把抖音、小红书、B站、今日头条链接或本地录屏，转成带时间戳的 Markdown 逐字稿。自带引擎，首次准备后本机运行，提取不消耗 token。"
+      },
+      "icon": "../icon.svg",
+      "author": "ClumsyLittleStone",
+      "homepage": "https://github.com/ClumsyLittleStone/dsh-video-to-doc",
+      "repository": {
+        "url": "https://github.com/ClumsyLittleStone/dsh-video-to-doc"
+      },
+      "metadata": {
+        "category": "video",
+        "keywords": [
+          "dsh",
+          "video",
+          "transcript",
+          "asr",
+          "whisper",
+          "sensevoice"
+        ],
+        "labels": [
+          "local-first"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1796541413,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmjs.org/"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}
