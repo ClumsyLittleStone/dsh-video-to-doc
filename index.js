@@ -662,8 +662,15 @@ function startSetup(data, config, body) {
 }
 
 function cleanupDownloadedMedia(data, platform, media) {
-  if (platform === 'local') return
   try {
+    if (platform === 'local') {
+      const source = resolve(String(media))
+      const wav = source.replace(/\.[^.]+$/, '') + '.wav'
+      if (wav !== source && isFile(wav) && statSync(wav).mtimeMs >= job.startedAt - 2_000) {
+        rmSync(wav, { force: true })
+      }
+      return
+    }
     if (platform === 'toutiao') {
       rmSync(join(data, 'work', 'dl'), { recursive: true, force: true })
       return
